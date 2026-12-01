@@ -1,0 +1,26 @@
+<ContentPage x:Class="TaskManagerMobile.TaakToevoegenPage"
+             Title="TaakToevoegen">
+    <VerticalStackLayout>
+        <Label 
+            Style="{StaticResource Headline}"
+            Text="Nieuwe taak toevoegen"/>
+        <Entry x:Name="tbTitel"
+            Margin="15"
+            Placeholder="Titel taak"
+            Text="{Binding Titel}"/>
+        <Editor x:Name="tbOmschrijving"
+            Margin="15"
+            Placeholder="Omschrijving taak"
+            Text="{Binding Omschrijving}"/>
+        <Picker x:Name="pkCategories"
+                Title="Categorie"
+                Margin="15"/>
+        <Picker x:Name="pkPrioriteiten"
+                Title="Prioriteit"
+                Margin="15"/>
+        <Button x:Name="btBewaar"
+                Text="Bewaar"
+                Clicked="btBewaar_Clicked"
+                Margin="15"/>
+    </VerticalStackLayout>
+</ContentPage>
