@@ -2,7 +2,9 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:models="clr-namespace:TaskManagerMobile.Models"
-    x:Class="TaskManagerMobile.MainPage">
+    xmlns:viewmodel="clr-namespace:TaskManagerMobile.ViewModels"
+    x:Class="TaskManagerMobile.MainPage"
+    x:DataType="viewmodel:MainViewModel">
 
     <VerticalStackLayout Padding="30" Spacing="20">
         <Label
@@ -16,17 +18,77 @@
         <CollectionView  x:Name="cvTaken" ItemsSource="{Binding Taken}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Taak">
-                    <VerticalStackLayout Background="LightGray" Margin="10">
-                        <Label Style="{StaticResource Label}" Text="{Binding Categorie}"/>
-                        <Label Style="{StaticResource Label}" Text="{Binding Titel}"/>
-                        <Label Style="{StaticResource Label}" Text="{Binding Omschrijving}"/>
-                        <HorizontalStackLayout>
-                            <Label Style="{StaticResource Label}" 
-                                   Text="Voltooid?"/>
-                            <Switch IsToggled="{Binding IsBeeindigd}"/>
+
+                    <!--    We definiëren aparte oplossing voor laptop/tablet en voor phones:
+                            - Tablet en laptop werken met een vaste horizontale layout
+                            - Phone werkt met een swipe view
+                            Omdat het datatemplate maar één object kan bevatten, zetten we de twee 
+                            aparte containers in één stacklayout die geen verdere functie heeft.-->
+                    <StackLayout>
+                        <Grid Background="LightGray" Margin="0,10,0,0">
+                            
+                            <!-- Op welke devices is deze Grid "visible"? -->
+                            <Grid.IsVisible>  
+                                <OnIdiom x:TypeArguments="x:Boolean">
+                                    <OnIdiom.Phone>False</OnIdiom.Phone>
+                                    <OnIdiom.Tablet>True</OnIdiom.Tablet>
+                                    <OnIdiom.Desktop>True</OnIdiom.Desktop>
+                                </OnIdiom>
+                            </Grid.IsVisible>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="400"/>
+                                <ColumnDefinition Width="100"/>
+                                <ColumnDefinition Width="100"/>
+                            </Grid.ColumnDefinitions>
+                            <Label Grid.Column="0" Style="{StaticResource Label}" Text="{Binding Categorie}"/>
+                            <Label Grid.Column="1" Style="{StaticResource Label}" Text="{Binding Titel}" Margin="20,0,0,0"/>
+                            <Button Grid.Column="3" 
+                                    Text="Details" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}},
+                                                                 Path=BewerkCommand}"
+                                    CommandParameter="{Binding .}"/>
+                            <Button Grid.Column="2" 
+                                    Text="Verwijder" 
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}},
+                                                                 Path=VerwijderCommand}" 
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="Red" />
+                        </Grid>
+                        
+                        <SwipeView>
+                            
+                            <!-- Op welke devices is deze SwipeView "visible"? -->
+                            <SwipeView.IsVisible>  
+                                <OnIdiom x:TypeArguments="x:Boolean">
+                                    <OnIdiom.Phone>True</OnIdiom.Phone>
+                                    <OnIdiom.Tablet>False</OnIdiom.Tablet>
+                                    <OnIdiom.Desktop>False</OnIdiom.Desktop>
+                                </OnIdiom>
+                            </SwipeView.IsVisible>
+
+                            <!--Toevoegen van items die rechts zichtbaar worden na swipen-->
+                            <SwipeView.RightItems>
+                                <SwipeItems SwipeBehaviorOnInvoked="Close">
+                                    <SwipeItem Text="Details" 
+                                               BackgroundColor="LightGreen" 
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}},
+                                                                 Path=BewerkCommand}"
+                                               CommandParameter="{Binding .}"/>  <!-- Binden met 'this' object als parameter -->
+                                    <SwipeItem Text="Verwijder" 
+                                               BackgroundColor="Red" 
+                                               Command="{Binding Source={RelativeSource AncestorType={x:Type viewmodel:MainViewModel}},
+                                                                 Path=VerwijderCommand}"
+                                               CommandParameter="{Binding .}"/>  <!-- Binden met 'this' object als parameter -->
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+                            <HorizontalStackLayout BackgroundColor="LightGrey" Margin="0,5,0,5">
+                                <Label Style="{StaticResource Label}" Text="{Binding Categorie}"/>
+                                <Label Style="{StaticResource Label}" Text=": "/>
+                                <Label Style="{StaticResource Label}" Text="{Binding Titel}"/>
                         </HorizontalStackLayout>
-                        <Border Stroke="Black" StrokeThickness="1" Margin="0,10,0,0"/>
-                    </VerticalStackLayout>
+                        </SwipeView>
+                    </StackLayout>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView> 

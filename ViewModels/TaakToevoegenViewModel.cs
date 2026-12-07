@@ -19,9 +19,6 @@ namespace TaskManagerMobile.ViewModels
         private string omschrijving;   
 
         [ObservableProperty]
-        private bool isBeeindigd;   
-
-        [ObservableProperty]
         private string categorie;   
 
         [ObservableProperty]
@@ -31,7 +28,9 @@ namespace TaskManagerMobile.ViewModels
         private List<string> categorieen = Taak.Categorieen;   
 
         [ObservableProperty]
-        private List<Prioriteit> prioriteiten = Taak.Prioriteiten;   
+        private List<Prioriteit> prioriteiten = Taak.Prioriteiten;
+
+
 
         // Voeg de commandos toe die gekoppeld zullen worden aan de actieve controls
 
@@ -44,8 +43,7 @@ namespace TaskManagerMobile.ViewModels
                 Titel = this.Titel,
                 Omschrijving = this.Omschrijving,
                 Categorie = this.Categorie,
-                Prioriteit = this.Prioriteit,
-                IsBeeindigd = this.IsBeeindigd
+                Prioriteit = this.Prioriteit
             };
             Taak.Taken.Add(taak);    // Voeg de taak toe aan de lijst van taken
             await Application.Current.MainPage.Navigation.PopAsync();   // Ga terug naar de MainPage (vorige pagina)

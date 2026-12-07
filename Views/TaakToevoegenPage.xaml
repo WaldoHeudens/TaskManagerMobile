@@ -1,30 +1,33 @@
-<ContentPage x:Class="TaskManagerMobile.TaakToevoegenPage"
-             Title="TaakToevoegen">
+<ContentPage 
+    Title="Nieuwe taak toevoegen"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:TaskManagerMobile.Models"
+    xmlns:viewmodel="clr-namespace:TaskManagerMobile.ViewModels"
+    x:Class="TaskManagerMobile.TaakToevoegenPage"
+    x:DataType="viewmodel:TaakToevoegenViewModel">
     
     <VerticalStackLayout>
-        <Label 
-            Style="{StaticResource Headline}"
-            Text="Nieuwe taak toevoegen"/>
         <Entry 
-            Margin="15"
+            Margin="0,15,0,15"
             Placeholder="Titel taak"
-            Text="{Binding Titel}"
-            />
+            Text="{Binding Titel}" />
         <Editor x:Name="tbOmschrijving"
-            Margin="15"
+            HeightRequest="100"
+            Margin="0,15,0,15"
             Placeholder="Omschrijving taak"
-            Text="{Binding Omschrijving}"/>
+            Text="{Binding Omschrijving}" />
         <Picker Title="Categorie"
                 ItemsSource="{Binding Categorieen}"
                 SelectedItem="{Binding Categorie}" 
-                Margin="15"/>
+                Margin="0,15,0,15" />
         <Picker ItemsSource="{Binding Prioriteiten}"
                 Title="Prioriteit"
                 SelectedItem="{Binding Prioriteit}"
-                Margin="15"/>
+                Margin="0,15,0,15" />
         <Button x:Name="btBewaar"
                 Text="Bewaar"
                 Command="{Binding BewaarCommand}"
-                Margin="15"/>
+                Margin="0,15,0,15" />
     </VerticalStackLayout>
 </ContentPage>
