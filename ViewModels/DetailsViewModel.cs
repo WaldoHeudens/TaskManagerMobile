@@ -8,18 +8,38 @@ using TaskManagerMobile.Models;
 
 namespace TaskManagerMobile.ViewModels
 {
-    internal partial class DetailsViewModel : ObservableObject
+    internal partial class DetailsViewModel : ObservableObject, IQueryAttributable
     {
-        Taak _taak;
+        [ObservableProperty]
+        private Taak selectedTaak;
+
+        public void ApplyQueryAttributes(IDictionary<string, object> query)
+        {
+            if (query.TryGetValue("SelectedTaak", out var value)
+                && value is Taak taak)
+            {
+                LoadTaak(taak);
+            }
+                                           }
+
+        internal DetailsViewModel()
+        {
+        }
+
         internal DetailsViewModel(Taak taak)
         {
-            this.Titel = taak.Titel;
-            this.Omschrijving = taak.Omschrijving;
-            this.Categorie = taak.Categorie;
-            this.Prioriteit = taak.Prioriteit;
-            this.IsBeeindigd = taak.IsBeeindigd;
-            this._taak = taak;
-        }   
+            LoadTaak(taak);
+        }
+
+        private void LoadTaak(Taak taak)
+        {
+            Titel = taak.Titel;
+            Omschrijving = taak.Omschrijving;
+            Categorie = taak.Categorie;
+            Prioriteit = taak.Prioriteit;
+            IsBeeindigd = taak.IsBeeindigd;
+            SelectedTaak = taak;
+        }
 
         // Voeg de variabelen toe die gebonden zullen worden aan de eigenschappen van taak
 
@@ -51,12 +71,12 @@ namespace TaskManagerMobile.ViewModels
         [RelayCommand]
         private async Task Bewaar()
         {
-            _taak.Titel = this.Titel;
-            _taak.Omschrijving = this.Omschrijving;
-            _taak.Categorie = this.Categorie;
-            _taak.Prioriteit = this.Prioriteit;
-            _taak.IsBeeindigd = this.IsBeeindigd;
-            await Application.Current.MainPage.Navigation.PopAsync();   // Ga terug naar de MainPage (vorige pagina)
+            SelectedTaak.Titel = this.Titel;
+            SelectedTaak.Omschrijving = this.Omschrijving;
+            SelectedTaak.Categorie = this.Categorie;
+            SelectedTaak.Prioriteit = this.Prioriteit;
+            SelectedTaak.IsBeeindigd = this.IsBeeindigd;
+            await Shell.Current.GoToAsync("..");   // Ga terug naar de MainPage (vorige pagina)
         }
     }
 }

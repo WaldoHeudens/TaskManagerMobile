@@ -37,13 +37,13 @@ namespace TaskManagerMobile.ViewModels
         [RelayCommand]
         private async Task TaakToevoegen()
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new TaakToevoegenPage());
+            await Shell.Current.GoToAsync(nameof(TaakToevoegenPage));
         }
 
         [RelayCommand]
         private async void Bewerk(Taak taak)
         {
-            await Application.Current.MainPage.Navigation.PushAsync(new DetailsPage(taak));
+            await Shell.Current.GoToAsync(nameof(DetailsPage), new Dictionary<string, object>{["SelectedTaak"] = taak});
         }
 
 

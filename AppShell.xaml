@@ -3,9 +3,21 @@
     xmlns:local="clr-namespace:TaskManagerMobile"
     Title="TaskManagerMobile">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <FlyoutItem Title="Taken" >
+        <ShellContent
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+    </FlyoutItem>
 
+    <FlyoutItem Title="Nieuwe taak">
+        <ShellContent
+            ContentTemplate="{DataTemplate local:TaakToevoegenPage}"
+            Route="TaakToevoegenPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Instellingen" >
+        <ShellContent
+            ContentTemplate="{DataTemplate local:SettingsPage}"
+            Route="SettingsPage" />
+    </FlyoutItem>
 </Shell>

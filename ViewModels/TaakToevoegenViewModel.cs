@@ -46,7 +46,7 @@ namespace TaskManagerMobile.ViewModels
                 Prioriteit = this.Prioriteit
             };
             Taak.Taken.Add(taak);    // Voeg de taak toe aan de lijst van taken
-            await Application.Current.MainPage.Navigation.PopAsync();   // Ga terug naar de MainPage (vorige pagina)
+            await Shell.Current.GoToAsync(nameof(MainPage));   // Ga terug naar de MainPage (vorige pagina)
         }
     }
 }
