@@ -24,7 +24,8 @@ namespace TaskManagerWeb.API_Controllers
         [HttpGet]
         public async Task<IEnumerable<Categorie>> Get()
         {
-            return await _context.Categorieen.ToArrayAsync();
+            var categorieen = await _context.Categorieen.Where(c => c.IsDeleted > DateTime.Now).ToListAsync();
+            return categorieen;
         }
                                    
 

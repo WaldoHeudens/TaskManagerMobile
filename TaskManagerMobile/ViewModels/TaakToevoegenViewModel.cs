@@ -25,7 +25,7 @@ namespace TaskManagerMobile.ViewModels
         private Prioriteit prioriteit;   
 
         [ObservableProperty]
-        private List<string> categorieen = Taak.Categorieen;   
+        private List<Categorie> categorieen = Models.Categorie.Categorieen;   
 
         [ObservableProperty]
         private List<Prioriteit> prioriteiten = Taak.Prioriteiten;

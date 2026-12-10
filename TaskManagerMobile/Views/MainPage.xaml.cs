@@ -5,18 +5,19 @@ namespace TaskManagerMobile
 {
     public partial class MainPage : ContentPage
     {
+        private readonly MainViewModel _viewModel;
         public MainPage()
         {
             InitializeComponent();
-            BindingContext = new MainViewModel();
+            _viewModel = new MainViewModel();
+            BindingContext = _viewModel;
         }
 
-        protected override void OnAppearing()
+        protected override async void OnAppearing()
         // Zorg ervoor dat de CollectionView de meest recente lijst van taken toont wanneer de pagina verschijnt
         {
             base.OnAppearing();
-            cvTaken.ItemsSource = null;
-            cvTaken.ItemsSource = Taak.Taken;   // Zorg ervoor dat de CollectionView de meest recente lijst van taken toont
+            await _viewModel.GetTakenCommand.ExecuteAsync(null);
         }
     }
 }

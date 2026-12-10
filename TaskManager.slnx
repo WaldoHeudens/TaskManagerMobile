@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="TaskManagerMobile.csproj">
+  <Project Path="TaskManagerMobile/TaskManagerMobile.csproj">
     <Deploy Solution="Debug|*" />
   </Project>
   <Project Path="TaskManagerWeb/TaskManagerWeb.csproj" />

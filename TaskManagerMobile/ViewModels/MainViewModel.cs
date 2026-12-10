@@ -1,26 +1,35 @@
-﻿//using Android.Content;
-//using AndroidX.ConstraintLayout.Core.Parser;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
 using TaskManagerMobile.Models;
+using TaskManagerMobile.Services;
 
 namespace TaskManagerMobile.ViewModels
 {
     internal partial class MainViewModel: ObservableObject
     {
+        private readonly ApiService _apiService = new();
+
         internal MainViewModel()
         {
-            taken = [.. Taak.Taken.OrderByDescending(t=>t.IsBeeindigd)
-                                    .ThenByDescending(t => t.Prioriteit)];  // Haal de lijst van taken op uit de Taak-klasse>
+            _apiService = new ApiService();
         }
+
+        [ObservableProperty]
+        private bool isBusy;
+
+        [ObservableProperty]
+        private string errorMessage;
 
 
         [ObservableProperty]
-        ObservableCollection<Taak> taken;   
+        List<Taak> taken;
+
+        [ObservableProperty]
+        List<Categorie> categorieen = new();
 
         [ObservableProperty]
         private string titel;
@@ -33,6 +42,38 @@ namespace TaskManagerMobile.ViewModels
 
         [ObservableProperty]
         private Prioriteit prioriteit;
+
+
+        [RelayCommand]
+        private async Task GetTakenAsync()
+        {
+            if (IsBusy)
+                return;
+            try
+            {
+                IsBusy = true;
+                ErrorMessage = string.Empty;
+
+                var taken = await _apiService.GetTakenAsync(true);
+
+                if (Taken == null)
+                    Taken = Taak.Taken;
+                Taken.Clear();
+                foreach (var taak in taken)
+                {
+                    Taken.Add(taak);
+                }
+            }
+            catch (Exception ex)
+            {
+                ErrorMessage = $"Fout bij ophalen van taken: {ex.Message}";
+            }
+            finally
+            {
+                IsBusy = false;
+            }
+        }
+
 
         [RelayCommand]
         private async Task TaakToevoegen()

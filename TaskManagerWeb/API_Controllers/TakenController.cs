@@ -22,13 +22,23 @@ namespace TaskManagerWeb.API_Controllers
 
         // GET: api/<TakenController>
         [HttpGet]
-        public async Task<IEnumerable<Taak>> Get(bool isFinished = false)
+        public async Task<IEnumerable<API_Taak>> Get(bool isFinished = false)
         {
+
             return await _context.Taken
                                 .Where(t => t.IsDeleted > DateTime.Now
                                             && (isFinished || t.IsBeeindigd))
                                 .Include(t=> t.Categorie)
                                 .OrderBy(t => t.Prioriteit)
+                                .Select(t => new API_Taak
+                                {
+                                    Id = t.Id,
+                                    Titel = t.Titel,
+                                    Omschrijving = t.Omschrijving,
+                                    Prioriteit = (int) t.Prioriteit,
+                                    Categorie = t.Categorie.Naam,
+                                    IsBeeindigd = t.IsBeeindigd
+                                })
                                 .ToArrayAsync();
         }
 
@@ -66,5 +76,15 @@ namespace TaskManagerWeb.API_Controllers
             taak.IsDeleted = DateTime.Now;
             _context.SaveChanges();
         }
+    }
+
+    public class API_Taak
+    {
+        public int Id { get; set; }
+        public string Titel { get; set; }
+        public string Omschrijving { get; set; }
+        public int Prioriteit { get; set; }
+        public string Categorie { get; set; }
+        public bool IsBeeindigd { get; set; }
     }
 }

@@ -15,6 +15,16 @@
             Text="Nieuwe taak"
             Command="{Binding TaakToevoegenCommand}"/>
 
+        <ActivityIndicator
+        IsRunning="{Binding IsBusy}"
+        IsVisible="{Binding IsBusy}" />
+
+        <Label
+        Text="{Binding ErrorMessage}"
+        TextColor="Red"
+        IsVisible="{Binding ErrorMessage,
+            Converter={StaticResource StringNotEmptyConverter}}" />
+
         <CollectionView  x:Name="cvTaken" ItemsSource="{Binding Taken}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Taak">
