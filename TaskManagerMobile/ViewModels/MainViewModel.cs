@@ -28,8 +28,8 @@ namespace TaskManagerMobile.ViewModels
         [ObservableProperty]
         List<Taak> taken;
 
-        [ObservableProperty]
-        List<Categorie> categorieen = new();
+        //[ObservableProperty]
+        //List<Categorie> categorieen = new();
 
         [ObservableProperty]
         private string titel;
@@ -96,11 +96,12 @@ namespace TaskManagerMobile.ViewModels
                 // Open en sluit even een nieuwe view om de mainpage te verversen, zodat de verwijderde taak niet meer zichtbaar is.
                 // Ik veronderstel dat dit niet de meest elegante manier is, maar het werkt wel.
 
-                await Application.Current.MainPage.Navigation.PushAsync(new DetailsPage(taak));
-                Taak.Taken.Remove(taak);
-                taken = [.. Taak.Taken.OrderByDescending(t=>t.IsBeeindigd)
-                                    .ThenByDescending(t => t.Prioriteit)];  // Haal de lijst van taken op uit de Taak-klasse>
-                await Application.Current.MainPage.Navigation.PopAsync();   // Ga terug naar de MainPage (vorige pagina)
+                await _apiService.DeleteTaakAsync(taak.Id);
+
+                // renew mainpage
+
+                await Shell.Current.GoToAsync("//TaakToevoegenPage");
+                await Shell.Current.GoToAsync("//MainPage");   // Ga terug naar de MainPage (vorige pagina)
             }
         }
 

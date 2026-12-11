@@ -14,6 +14,7 @@ namespace TaskManagerMobile.Services
         private readonly JsonSerializerOptions _jsonOptions =
                                      new() { PropertyNameCaseInsensitive = true };
 
+
         public async Task<List<Categorie>> GetCategorieenAsync()
         {
             var response = await _httpClient.GetAsync(BaseUrl+"Categorieen");
@@ -39,6 +40,31 @@ namespace TaskManagerMobile.Services
                 _jsonOptions) ?? new List<Taak>();
         }
 
+        public async Task<Taak> PostTaakAsync(Taak taak)
+        {
+            var response = await _httpClient.PostAsJsonAsync(BaseUrl + "Taken", taak);
+            response.EnsureSuccessStatusCode();
+            var json = await response.Content.ReadAsStringAsync();
+            return JsonSerializer.Deserialize<Taak>(
+                json,
+                _jsonOptions) ?? new Taak();
+        }
+
+        public async Task<Taak> PutTaakAsync(Taak taak)
+        {
+            var response = await _httpClient.PutAsJsonAsync(BaseUrl + "Taken" + $"/{taak.Id}", taak);
+            response.EnsureSuccessStatusCode();
+            var json = await response.Content.ReadAsStringAsync();
+            return JsonSerializer.Deserialize<Taak>(
+                json,
+                _jsonOptions) ?? new Taak();
+        }
+
+        public async Task DeleteTaakAsync(int taakId)
+        {
+            var response = await _httpClient.DeleteAsync(BaseUrl + "Taken" + $"/{taakId}");
+            response.EnsureSuccessStatusCode();
+        }
     }
 }
 

@@ -8,6 +8,16 @@
     x:DataType="viewmodel:TaakToevoegenViewModel">
     
     <VerticalStackLayout>
+        <ActivityIndicator
+        IsRunning="{Binding IsBusy}"
+        IsVisible="{Binding IsBusy}" />
+
+        <Label
+        Text="{Binding ErrorMessage}"
+        TextColor="Red"
+        IsVisible="{Binding ErrorMessage,
+            Converter={StaticResource StringNotEmptyConverter}}" />
+        
         <Entry 
             Margin="0,15,0,15"
             Placeholder="Titel taak"
@@ -20,6 +30,7 @@
         <Picker Title="Categorie"
                 ItemsSource="{Binding Categorieen}"
                 SelectedItem="{Binding Categorie}" 
+                ItemDisplayBinding="{Binding Naam}"
                 Margin="0,15,0,15" />
         <Picker ItemsSource="{Binding Prioriteiten}"
                 Title="Prioriteit"

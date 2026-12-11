@@ -17,13 +17,6 @@ namespace TaskManagerMobile.Models
         public Prioriteit Prioriteit { get; set; }
         public bool IsBeeindigd { get; set; } = false;
 
-
-        //internal static List<Taak> Taken = new List<Taak> {
-        //    new Taak { Id=1, Categorie = "EHB", Titel="Cursus .NET MAUI", Omschrijving = "Module 2 voorbereiden" , Prioriteit = Prioriteit.Dringend},
-        //    new Taak { Id=2, Categorie = "EHB", Titel="Rest API ontwikkelen", Omschrijving = "Endpoints implementeren", Prioriteit = Prioriteit.Middel, IsBeeindigd=true },
-        //    new Taak { Id=3, Categorie = "Thuis", Titel="Documentatie lezen", Omschrijving = "Netwerk aanpassen en router configureren", Prioriteit=Prioriteit.Hoog} };
-
-
         // We voorzien lege lijsten die gevuld zullen worden via de API. De lijsten worden gevuld in de MainPage.xaml.cs bij het opstarten van de app.
 
         internal static List<Taak> Taken = new();

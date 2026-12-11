@@ -5,10 +5,12 @@ namespace TaskManagerMobile;
 
 public partial class TaakToevoegenPage : ContentPage
 {
+    private readonly TaakToevoegenViewModel _viewModel;
+
     public TaakToevoegenPage()
 	{
         InitializeComponent();
-        BindingContext = new TaakToevoegenViewModel();
+        _viewModel = new TaakToevoegenViewModel();
+        BindingContext = _viewModel;
     }
-
 }

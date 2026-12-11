@@ -54,9 +54,16 @@ namespace TaskManagerWeb.API_Controllers
 
         // POST api/<TakenController>
         [HttpPost]
-        public void Post([FromBody][Bind("Titel,Omschrijving,Prioriteit,CategorieId")] Taak taak)
+        public void Post([FromBody][Bind("Titel,Omschrijving,Prioriteit,CategorieId")] API_Taak taak)
         {
-            _context.Taken.Add(taak);
+            Taak temp = new Taak
+            {
+                Titel = taak.Titel,
+                Omschrijving = taak.Omschrijving,
+                Prioriteit = (Prioriteit)taak.Prioriteit,
+                CategorieId = _context.Categorieen.FirstOrDefault(c => c.Naam == taak.Categorie).Id
+            };
+            _context.Taken.Add(temp);
             _context.SaveChanges();
         }
 
@@ -64,6 +71,7 @@ namespace TaskManagerWeb.API_Controllers
         [HttpPut("{id}")]
         public void Put(int id, [FromBody] [Bind("Id,Titel,Omschrijving,Prioriteit,CategorieId")] Taak taak)
         {
+
             _context.Update(taak);
             _context.SaveChanges();
         }
